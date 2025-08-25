@@ -4,42 +4,36 @@
  *
  * @format
  */
+import { StatusBar, useColorScheme } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+import SplashScreen from './screens/SplashScreen';
+import CategoriesScreen from './screens/CategoriesScreen';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack'
+import React from 'react';
+import { RootStackParamList } from './services/types/navigationTypes';
+import MealsScreen from './screens/MealsScreen';
+import RecipeScreen from './screens/RecipeScreen';
+import SearchScreen from './screens/SearchScreen';
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
-import {
-  SafeAreaProvider,
-  useSafeAreaInsets,
-} from 'react-native-safe-area-context';
-
-function App() {
+const Stack = createNativeStackNavigator<RootStackParamList>();
+function App():React.JSX.Element {
   const isDarkMode = useColorScheme() === 'dark';
 
   return (
     <SafeAreaProvider>
       <StatusBar barStyle={isDarkMode ? 'light-content' : 'dark-content'} />
-      <AppContent />
+      <NavigationContainer>
+        <Stack.Navigator initialRouteName='Splash' screenOptions={{headerShown:false, animation:"slide_from_right"}}> 
+          <Stack.Screen name='Splash' component={SplashScreen}/>
+          <Stack.Screen name='Categories' component={CategoriesScreen}/>
+          <Stack.Screen name='Meals' component={MealsScreen}/>
+          <Stack.Screen name='Recipes' component={RecipeScreen}/>
+          <Stack.Screen name='Search' component={SearchScreen}/>
+        </Stack.Navigator>
+      </NavigationContainer>
     </SafeAreaProvider>
   );
 }
-
-function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
-
-  return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
-    </View>
-  );
-}
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-  },
-});
 
 export default App;
